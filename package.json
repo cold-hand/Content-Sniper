@@ -1,0 +1,22 @@
+{
+  "name": "content-sniper-mod",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reddit Devvit app powered by Ollama decision models (clef:27b-cloud) with customizable per-subreddit moderation rules.",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "upload": "devvit upload",
+    "playtest": "devvit playtest"
+  },
+  "dependencies": {
+    "@devvit/public-api": "0.15.8",
+    "ai-sniper": "file:.."
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.2.0"
+  },
+  "license": "BSD-3-Clause"
+}

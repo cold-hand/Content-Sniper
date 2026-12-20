@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "content-sniper-mod",
+  "blocks": {
+    "entry": "src/main.ts",
+    "triggers": [
+      "onPostSubmit"
+    ]
+  },
+  "permissions": {
+    "reddit": true,
+    "redis": true,
+    "http": {
+      "enable": true,
+      "domains": [
+        "ollama.com"
+      ]
+    }
+  },
+  "dev": {
+    "subreddit": "content_sniper_mo_dev"
+  }
+}
