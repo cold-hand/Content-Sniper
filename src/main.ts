@@ -57,7 +57,7 @@ const addRuleForm = Devvit.createForm(
   {
     title: "Content Sniper: Add / Edit Rule",
     description:
-      "Create a new moderation rule evaluated by Ollama (clef:27b-cloud). Using an existing rule name updates that rule.",
+      "Create a moderation rule evaluated by Ollama (clef:27b-cloud). Calibration tip: define concrete disallowed examples in True Criteria and explicit allowed boundary examples in False Criteria (don't just negate True). Then tune Sensitivity % (default 70%: lower catches milder mentions, higher catches only explicit cases). Using an existing rule name updates it.",
     acceptLabel: "Save Rule",
     fields: [
       {
@@ -80,14 +80,16 @@ const addRuleForm = Devvit.createForm(
         label: "True Criteria",
         type: "paragraph",
         required: true,
-        helpText: "Describe what counts as TRUE (triggers this rule).",
+        helpText:
+          "Spell out concrete examples that MUST trigger this rule (e.g. explicit acts, graphic detail, direct threats).",
       },
       {
         name: "falseCriteria",
         label: "False Criteria",
         type: "paragraph",
         required: true,
-        helpText: "Describe what counts as FALSE (does not trigger this rule).",
+        helpText:
+          "List concrete ALLOWED boundary cases rather than only negating True (e.g. mild romance, brief non-graphic mentions, or general discussion).",
       },
       {
         name: "sensitivity",
@@ -95,7 +97,8 @@ const addRuleForm = Devvit.createForm(
         type: "number",
         required: true,
         defaultValue: DEFAULT_RULE_SENSITIVITY,
-        helpText: "1-100% confidence threshold (default 70). Lower = more sensitive; higher = stricter.",
+        helpText:
+          "1-100% threshold (default 70). Lower (50-65%) catches milder mentions; higher (80-90%) flags only explicit cases. Tip: add two rules for tiered Modmail vs. auto-remove.",
       },
       {
         name: "actions",

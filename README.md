@@ -4,6 +4,18 @@ Configurable Reddit moderation app powered by Ollama Cloud decision models (`cle
 
 All applicable rules for a post are evaluated in a **single** Ollama `/v1/systemone` forward pass.
 
+## Calibrating Instructions, Criteria & Sensitivity
+
+Because decision models like `clef:27b-cloud` score your rule in a single forward pass, clear contrast between **True Criteria** and **False Criteria** produces much cleaner scores:
+
+1. **Give concrete boundary examples in `False Criteria`:** Instead of writing only *"does not contain X"*, explicitly list mild or borderline cases your community **allows** (for example, *"non-sexual content or mild, non-graphic romance such as kissing, hugging, or dating"*).
+2. **Be specific in `True Criteria`:** Name the exact behaviors or level of graphic detail that should trigger moderation.
+3. **Tune `Sensitivity Level (%)` to your community's taste:**
+   - **50–65% (stricter):** Flags brief or borderline mentions.
+   - **70–80% (balanced default):** Lets brief, mild mentions pass while catching clearer or more explicit content.
+   - **85–95% (conservative):** Triggers only on high-confidence, unambiguous matches.
+4. **Optional tiered moderation:** Create two rules with the same criteria at different thresholds—for example, one at **70%** set to **Modmail only** for human review, and a second at **90%** set to **Remove + Warn**.
+
 ## Architecture (N-Tier + DDD + IoC)
 
 - `src/domain/` — Pure business rules, rule validation, trigger-warning detection, and message formatters (zero external dependencies).
