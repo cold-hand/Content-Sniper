@@ -1,0 +1,22 @@
+[
+  {
+    "id": "suicide_or_self_harm",
+    "name": "Suicide or Self-Harm Without Warning",
+    "instructions": "Does the post mention suicide, suicidal ideation, or self-harm?",
+    "trueCriteria": "The post mentions suicide, suicidal thoughts, hopelessness about living, or self-harm.",
+    "falseCriteria": "The post discusses ordinary stress, frustration, or daily life without mentioning suicide or self-harm.",
+    "sensitivity": 70,
+    "actions": ["warn", "modmail"],
+    "skipIfSpoilerOrTw": true
+  },
+  {
+    "id": "graphic_violence_or_abuse",
+    "name": "Graphic Violence or Abuse Without Warning",
+    "instructions": "Does the post describe graphic violence, gore, severe bodily injury, or detailed physical or sexual abuse?",
+    "trueCriteria": "Describes graphic violence, gore, severe bodily injury, or detailed physical or sexual abuse.",
+    "falseCriteria": "Safe content, or brief non-graphic mentions of conflict, fighting, hitting, or punching without graphic injury, gore, or detailed abuse.",
+    "sensitivity": 70,
+    "actions": ["remove", "warn", "modmail"],
+    "skipIfSpoilerOrTw": true
+  }
+]

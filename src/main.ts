@@ -57,7 +57,7 @@ const addRuleForm = Devvit.createForm(
   {
     title: "Content Sniper: Add / Edit Rule",
     description:
-      "Create a moderation rule evaluated by Ollama (clef:27b-cloud). Calibration tip: define concrete disallowed examples in True Criteria and explicit allowed boundary examples in False Criteria (don't just negate True). Then tune Sensitivity % (default 70%: lower catches milder mentions, higher catches only explicit cases). Using an existing rule name updates it.",
+      "Create a moderation rule evaluated by Ollama (clef:27b-cloud). Best practice: isolate one topic per rule (e.g. separate rules for self-harm vs. graphic violence) for much better accuracy—all rules run together in one request. Keep Instructions aligned with True/False Criteria, put concrete allowed examples in False Criteria, and tune Sensitivity % (default 70%).",
     acceptLabel: "Save Rule",
     fields: [
       {
@@ -73,7 +73,7 @@ const addRuleForm = Devvit.createForm(
         type: "paragraph",
         required: true,
         helpText:
-          "Example: Does the post contain sensitive topics such as abuse, suicide, self-harm, violence, or graphic content?",
+          "Focus on one clear topic per rule and match the exact severity bar of your criteria (e.g. 'Does the post describe graphic violence or severe bodily injury?').",
       },
       {
         name: "trueCriteria",

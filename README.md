@@ -8,13 +8,15 @@ All applicable rules for a post are evaluated in a **single** Ollama `/v1/system
 
 Because decision models like `clef:27b-cloud` score your rule in a single forward pass, clear contrast between **True Criteria** and **False Criteria** produces much cleaner scores:
 
-1. **Give concrete boundary examples in `False Criteria`:** Instead of writing only *"does not contain X"*, explicitly list mild or borderline cases your community **allows** (for example, *"non-sexual content or mild, non-graphic romance such as kissing, hugging, or dating"*).
-2. **Be specific in `True Criteria`:** Name the exact behaviors or level of graphic detail that should trigger moderation.
-3. **Tune `Sensitivity Level (%)` to your community's taste:**
+1. **Isolate one topic per rule for better performance:** Instead of bundling unrelated topics into a single broad rule (e.g. abuse + violence + suicide + graphic content), create separate focused rules (such as `suicide_or_self_harm` and `graphic_violence`). Content Sniper evaluates **all** your rules in a single Ollama request, so splitting rules improves calibration and lets each topic have its own sensitivity threshold without extra latency.
+2. **Align `Instructions` with your severity bar:** If you only want to catch *graphic* violence, ask specifically about *graphic* violence in `Instructions`—don't ask broadly about *"violence"* and rely on `Criteria` alone to narrow it.
+3. **Give concrete boundary examples in `False Criteria`:** Instead of writing only *"does not contain X"*, explicitly list mild or borderline cases your community **allows** (for example, *"non-sexual content or mild, non-graphic romance such as kissing, hugging, or dating"*, or *"brief non-graphic mentions of fighting or punching without injury or gore"*).
+4. **Be specific in `True Criteria`:** Name the exact behaviors or level of graphic detail that should trigger moderation.
+5. **Tune `Sensitivity Level (%)` to your community's taste:**
    - **50–65% (stricter):** Flags brief or borderline mentions.
    - **70–80% (balanced default):** Lets brief, mild mentions pass while catching clearer or more explicit content.
    - **85–95% (conservative):** Triggers only on high-confidence, unambiguous matches.
-4. **Optional tiered moderation:** Create two rules with the same criteria at different thresholds—for example, one at **70%** set to **Modmail only** for human review, and a second at **90%** set to **Remove + Warn**.
+6. **Optional tiered moderation:** Create two rules with the same criteria at different thresholds—for example, one at **70%** set to **Modmail only** for human review, and a second at **90%** set to **Remove + Warn**.
 
 ## Architecture (N-Tier + DDD + IoC)
 
